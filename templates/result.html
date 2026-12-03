@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Travel Itinerary | SmartTrip AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <!-- Chart.js Library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2> SmartTrip AI</h2>
+        <a href="/">Home</a>
+    </nav>
+
+
+    <main class="result-page">
+
+        <!-- Page Heading -->
+        <section class="result-header">
+
+            <p class="section-label">YOUR TRAVEL PLAN</p>
+
+            <h1>Your Journey, Organised.</h1>
+
+            <p>
+                Your personalised itinerary is ready.
+                Review your schedule and estimated expenses below.
+            </p>
+
+        </section>
+
+
+        <!-- Trip Overview -->
+        <section class="trip-overview">
+
+            <div class="overview-item">
+    <span>DESTINATION</span>
+    <h3>{{ destination }}</h3>
+
+    <a href="https://www.google.com/maps/search/?api=1&query={{ destination | urlencode }}"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="map-link">
+        📍 View on Google Maps
+    </a>
+</div>
+
+            <div class="overview-item">
+                <span>START DATE</span>
+                <h3>{{ start_date }}</h3>
+            </div>
+
+            <div class="overview-item">
+                <span>DURATION</span>
+                <h3>{{ days }} Days</h3>
+            </div>
+
+            <div class="overview-item">
+                <span>TRAVELERS</span>
+                <h3>{{ travelers }} People</h3>
+            </div>
+
+            <div class="overview-item">
+                <span>TOTAL BUDGET</span>
+                <h3>₹{{ "%.2f"|format(budget) }}</h3>
+            </div>
+
+            <div class="overview-item">
+                <span>INTEREST</span>
+                <h3>{{ interest }}</h3>
+            </div>
+
+        </section>
+
+
+        <!-- Expense Chart -->
+        <section class="chart-section">
+
+            <div class="chart-heading">
+
+                <p class="section-label">EXPENSE ANALYSIS</p>
+
+                <h2>Where Your Budget Goes</h2>
+
+                <p>
+                    Explore your estimated expenses by category.
+                </p>
+
+            </div>
+
+            <div class="chart-container">
+
+                <canvas id="expenseChart"></canvas>
+
+            </div>
+
+            <div class="chart-container">
+    <canvas id="expenseChart"></canvas>
+</div>
+
+        </section>
+
+
+        <!-- Travel Itinerary -->
+        <section class="itinerary-section">
+
+            <div class="itinerary-heading">
+
+                <div>
+                    <p class="section-label">DAY-BY-DAY PLAN</p>
+
+                    <h2>Your Travel Itinerary</h2>
+                </div>
+
+            </div>
+
+            <div class="itinerary">
+                {{ itinerary | safe }}
+            </div>
+
+        </section>
+
+
+        <!-- Footer -->
+        <div class="result-footer">
+
+            <a href="/plan" class="btn">
+                Create Another Trip
+            </a>
+
+            <p>
+                SmartTrip AI · Plan smarter. Travel better.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- Expense Chart JavaScript -->
+    <script>
+
+        const expenseData = {{ category_totals | tojson }};
+
+        const ctx = document.getElementById('expenseChart');
+
+        new Chart(ctx, {
+
+            type: 'doughnut',
+
+            data: {
+
+                labels: Object.keys(expenseData),
+
+                datasets: [{
+
+                    data: Object.values(expenseData),
+
+                    backgroundColor: [
+                        '#C8795B',
+                        '#E8B99F',
+                        '#A9573F',
+                        '#D9A77E',
+                        '#75665D'
+                    ],
+
+                    borderWidth: 2,
+                    borderColor: '#FFFFFF'
+
+                }]
+
+            },
+
+            options: {
+
+                responsive: true,
+
+                maintainAspectRatio: false,
+
+                plugins: {
+
+                    legend: {
+                        position: 'bottom'
+                    },
+
+                    tooltip: {
+
+                        callbacks: {
+
+                            label: function(context) {
+
+                                return context.label + ': ₹' +
+                                    context.raw.toLocaleString('en-IN');
+
+                            }
+
+                        }
+
+                    }
+
+                }
+
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

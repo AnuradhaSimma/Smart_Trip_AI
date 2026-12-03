@@ -1,0 +1,991 @@
+
+/* SmartTrip AI - Terracotta Theme */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FAF4EC;
+    color: #493B34;
+}
+
+/* Navigation */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background-color: #FFFFFF;
+}
+
+.navbar h2 {
+    color: #A9573F;
+}
+
+.navbar a {
+    color: #493B34;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Main section */
+
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero h1 {
+    color: #493B34;
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    color: #75665D;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+/* Buttons */
+
+button {
+    background-color: #C8795B;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #A9573F;
+}
+
+/* Form */
+
+form {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 30px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    text-align: left;
+}
+
+form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-weight: bold;
+}
+
+form input,
+form select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #E8D8C8;
+    border-radius: 5px;
+    background-color: #FAF4EC;
+    font-size: 15px;
+}
+
+form button {
+    width: 100%;
+    margin-top: 22px;
+}
+
+/* Trip Planning Page */
+
+.plan-section {
+    padding: 40px 20px 70px;
+    text-align: center;
+}
+
+.plan-section h1 {
+    color: #493B34;
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.plan-section p {
+    color: #75665D;
+    margin-bottom: 20px;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #C8795B;
+    box-shadow: 0 0 0 2px rgba(200, 121, 91, 0.15);
+}
+
+form button {
+    transition: background-color 0.2s ease;
+}
+
+/* Travel Results Page */
+
+.result-section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 35px;
+}
+
+.result-section h1 {
+    color: #493B34;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.trip-details {
+    background-color: #FFFFFF;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 30px;
+    border: 1px solid #E8D8C8;
+}
+
+.trip-details p {
+    margin: 12px 0;
+    color: #493B34;
+}
+
+.itinerary-card {
+    background-color: #FFFFFF;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    border-left: 5px solid #C8795B;
+    line-height: 1.8;
+}
+
+.itinerary {
+    white-space: pre-line;
+    color: #493B34;
+    line-height: 1.8;
+}
+
+.result-section a {
+    color: #A9573F;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.result-section a:hover {
+    text-decoration: underline;
+}
+
+/* Results Page */
+
+.result-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 40px 25px;
+}
+
+.result-header {
+    text-align: center;
+    padding: 45px 10px;
+}
+
+.section-label {
+    color: #A9573F;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.result-header h1 {
+    font-size: 36px;
+    color: #493B34;
+    margin-bottom: 15px;
+}
+
+.result-header p {
+    color: #75665D;
+    line-height: 1.7;
+}
+
+/* Trip Overview */
+
+.trip-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 20px 0 45px;
+}
+
+.overview-item {
+    background-color: #FFFFFF;
+    padding: 22px;
+    border: 1px solid #E8D8C8;
+    border-radius: 8px;
+}
+
+.overview-item span {
+    color: #A9573F;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.overview-item h3 {
+    color: #493B34;
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+/* Itinerary */
+
+.itinerary-section {
+    margin-top: 30px;
+}
+
+.itinerary-heading {
+    margin-bottom: 20px;
+}
+
+.itinerary-heading h2 {
+    color: #493B34;
+    font-size: 27px;
+}
+
+.itinerary {
+    background-color: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #E8D8C8;
+    border-left: 5px solid #C8795B;
+    border-radius: 8px;
+    color: #493B34;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Footer */
+
+.result-footer {
+    text-align: center;
+    margin: 45px 0 20px;
+}
+
+.result-footer .btn {
+    display: inline-block;
+    background-color: #C8795B;
+    color: #FFFFFF;
+    padding: 13px 25px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.result-footer .btn:hover {
+    background-color: #A9573F;
+}
+
+.result-footer p {
+    color: #75665D;
+    font-size: 14px;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 700px) {
+    .trip-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .result-header h1 {
+        font-size: 28px;
+    }
+
+    .itinerary {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .trip-overview {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* AI Itinerary Formatting */
+
+.itinerary {
+    background: #FFFFFF;
+    padding: 30px;
+    border: 1px solid #E8D8C8;
+    border-left: 5px solid #C8795B;
+    border-radius: 8px;
+    color: #493B34;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.itinerary h1,
+.itinerary h2,
+.itinerary h3 {
+    color: #A9573F;
+    margin: 25px 0 15px;
+}
+
+.itinerary p {
+    margin: 12px 0;
+}
+
+.itinerary table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    background: #FFFFFF;
+}
+
+.itinerary th {
+    background: #E8D8C8;
+    color: #493B34;
+    text-align: left;
+}
+
+.itinerary th,
+.itinerary td {
+    padding: 12px;
+    border: 1px solid #E8D8C8;
+}
+
+.itinerary tr:nth-child(even) {
+    background: #FAF4EC;
+}
+
+.itinerary hr {
+    border: none;
+    border-top: 1px solid #E8D8C8;
+    margin: 25px 0;
+}
+
+@media (max-width: 600px) {
+    .itinerary {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .itinerary table {
+        min-width: 450px;
+    }
+}
+.chart-section {
+    background: #FFFFFF;
+    padding: 30px;
+    margin: 30px 0;
+    border: 1px solid #E8D8C8;
+    border-radius: 8px;
+}
+
+.chart-heading {
+    margin-bottom: 20px;
+}
+
+.chart-heading h2 {
+    color: #493B34;
+    margin: 10px 0;
+}
+
+.chart-heading p {
+    color: #75665D;
+}
+
+.chart-container {
+    max-width: 420px;
+    height: 350px;
+    margin: 0 auto;
+}
+.map-link {
+    display: inline-block;
+    margin-top: 8px;
+    color: #A9573F;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.map-link:hover {
+    text-decoration: underline;
+}
+
+/* ==============================
+   SMARTTRIP AI HOMEPAGE
+================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.home-navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: #FFFFFF;
+    border-bottom: 1px solid #E8D8C8;
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: 800;
+    color: #A9573F;
+    text-decoration: none;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #493B34;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #C8795B;
+}
+
+.nav-links .nav-button {
+    background: #C8795B;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 6px;
+}
+
+/* HERO */
+
+.home-hero {
+    min-height: 560px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #FAF4EC, #E8D8C8);
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 570px;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #A9573F;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero-content h1 {
+    font-size: clamp(42px, 6vw, 70px);
+    line-height: 1.1;
+    color: #493B34;
+    margin: 0 0 20px;
+}
+
+.hero-content h1 span {
+    color: #C8795B;
+}
+
+.hero-content > p {
+    color: #75665D;
+    font-size: 17px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.primary-button,
+.secondary-button {
+    display: inline-block;
+    text-decoration: none;
+    padding: 15px 25px;
+    border-radius: 6px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-button {
+    background: #C8795B;
+    color: white;
+}
+
+.primary-button:hover {
+    background: #A9573F;
+    transform: translateY(-3px);
+}
+
+.secondary-button {
+    border: 1px solid #C8795B;
+    color: #A9573F;
+}
+
+.secondary-button:hover {
+    background: #FFFFFF;
+}
+
+.hero-stats {
+    display: flex;
+    gap: 35px;
+    margin-top: 45px;
+    flex-wrap: wrap;
+}
+
+.hero-stats h3 {
+    font-size: 15px;
+    color: #493B34;
+    margin-bottom: 5px;
+}
+
+.hero-stats p {
+    font-size: 12px;
+    color: #75665D;
+    margin: 0;
+}
+
+/* HERO DECORATION */
+
+.hero-decoration {
+    width: 390px;
+    height: 390px;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.travel-circle {
+    width: 330px;
+    height: 330px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #C8795B, #A9573F);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 25px 60px rgba(73, 59, 52, 0.2);
+}
+
+.travel-circle span {
+    font-size: 140px;
+}
+
+.floating-card {
+    position: absolute;
+    background: white;
+    padding: 16px 20px;
+    border-radius: 10px;
+    color: #493B34;
+    font-weight: 700;
+    font-size: 13px;
+    box-shadow: 0 8px 25px rgba(73, 59, 52, 0.15);
+}
+
+.card-one {
+    top: 55px;
+    left: -35px;
+}
+
+.card-two {
+    bottom: 55px;
+    right: -25px;
+}
+
+/* SECTION HEADINGS */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-heading span {
+    color: #A9573F;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.section-heading h2 {
+    color: #493B34;
+    font-size: 32px;
+    margin: 12px 0;
+}
+
+.section-heading p {
+    color: #75665D;
+    font-size: 15px;
+}
+
+/* DESTINATIONS */
+
+.destination-section {
+    padding: 80px 8%;
+    background: #FFFFFF;
+}
+
+.destination-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.destination-card {
+    background: #FAF4EC;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #E8D8C8;
+    transition: 0.3s;
+}
+
+.destination-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 25px rgba(73, 59, 52, 0.12);
+}
+
+.destination-image {
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.destination-image span {
+    font-size: 75px;
+}
+
+
+.vizag {
+    background:
+        linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)),
+        url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e");
+}
+
+.araku {
+    background:
+        linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)),
+        url("https://images.unsplash.com/photo-1448375240586-882707db888b");
+}
+
+.goa {
+    background:
+        linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)),
+        url("https://images.unsplash.com/photo-1519046904884-53103b34b206");
+}
+
+.manali {
+    background:
+        linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.12)),
+        url("https://images.unsplash.com/photo-1464822759023-fed622ff2c3b");
+}
+
+.vizag,
+.araku,
+.goa,
+.manali {
+    background-size: cover;
+    background-position: center;
+}
+.destination-image span {
+    display: none;
+}
+.destination-info {
+    padding: 20px;
+}
+
+.destination-info h3 {
+    color: #493B34;
+    margin: 0 0 10px;
+}
+
+.destination-info p {
+    color: #75665D;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 40px;
+}
+
+.destination-info a {
+    color: #A9573F;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+/* FEATURES */
+
+.features-section {
+    padding: 80px 8%;
+    background: #FAF4EC;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px 22px;
+    background: white;
+    border: 1px solid #E8D8C8;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-icon {
+    font-size: 35px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    color: #493B34;
+    font-size: 17px;
+}
+
+.feature-card p {
+    color: #75665D;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* HOW IT WORKS */
+
+.how-section {
+    padding: 80px 8%;
+    background: #FFFFFF;
+}
+
+.steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.step-card {
+    padding: 25px;
+    border-left: 3px solid #C8795B;
+    background: #FAF4EC;
+}
+
+.step-number {
+    color: #C8795B;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.step-card h3 {
+    color: #493B34;
+}
+
+.step-card p {
+    color: #75665D;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.bottom-cta {
+    margin-top: 65px;
+    padding: 50px 20px;
+    text-align: center;
+    background: #493B34;
+    border-radius: 12px;
+    color: white;
+}
+
+.bottom-cta h2 {
+    font-size: 30px;
+}
+
+.bottom-cta p {
+    color: #E8D8C8;
+    margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+.home-footer {
+    background: #FAF4EC;
+    padding: 35px 20px;
+    text-align: center;
+    border-top: 1px solid #E8D8C8;
+}
+
+.home-footer h2 {
+    color: #A9573F;
+}
+
+.home-footer p {
+    color: #75665D;
+    font-size: 14px;
+}
+
+.home-footer .copyright {
+    font-size: 12px;
+    margin-top: 25px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .hero-decoration {
+        width: 280px;
+        height: 280px;
+    }
+
+    .travel-circle {
+        width: 230px;
+        height: 230px;
+    }
+
+    .travel-circle span {
+        font-size: 100px;
+    }
+
+    .destination-grid,
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .home-navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .home-hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 6%;
+    }
+
+    .hero-content > p {
+        margin: auto;
+    }
+
+    .hero-buttons,
+    .hero-stats {
+        justify-content: center;
+    }
+
+    .hero-decoration {
+        margin-top: 30px;
+    }
+
+    .destination-grid,
+    .features-grid,
+    .steps-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 25px;
+    }
+
+    .card-one {
+        left: -10px;
+    }
+
+    .card-two {
+        right: -10px;
+    }
+
+}
+/* Smooth scrolling */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Destination card hover effect */
+.destination-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.destination-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 25px rgba(73, 59, 52, 0.18);
+}
+
+/* Feature card hover effect */
+.feature-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(73, 59, 52, 0.12);
+}
+
+/* Button hover effect */
+.hero-buttons a,
+.bottom-cta a {
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.hero-buttons a:hover,
+.bottom-cta a:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+/* Floating animation */
+.floating-card {
+    animation: floatCard 3s ease-in-out infinite;
+}
+
+.card-two {
+    animation-delay: 1.5s;
+}
+
+@keyframes floatCard {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Step card hover */
+.step-card {
+    transition: transform 0.3s ease;
+}
+
+.step-card:hover {
+    transform: translateY(-5px);
+}

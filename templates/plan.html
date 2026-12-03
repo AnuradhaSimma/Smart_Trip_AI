@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Plan Your Trip - SmartTrip AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>🌍 SmartTrip AI</h2>
+        <a href="/">Home</a>
+    </nav>
+
+    <section class="plan-section">
+
+        <h1>Plan Your Dream Trip ✈️</h1>
+
+        <p>Tell us your preferences. Let AI plan your journey!</p>
+
+        
+<form action="/generate" method="POST">
+
+    <label>Destination</label>
+    <input type="text" name="destination" required>
+
+    <label>Starting Date</label>
+    <input type="date" name="start_date" required>
+
+    <label>Number of Days</label>
+    <input type="number" name="days" min="1" max="30" required>
+
+    <label>Number of Travelers</label>
+    <input type="number" name="travelers" min="1" max="50" required>
+
+    <label>Budget (₹)</label>
+    <input type="number" name="budget" min="1" required>
+
+    <label>Travel Interests</label>
+    <select name="interest" required>
+        <option value="" disabled selected>Select your interest</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Nature">Nature</option>
+        <option value="Historical Places">Historical Places</option>
+        <option value="Shopping">Shopping</option>
+        <option value="Food">Food</option>
+        <option value="Relaxation">Relaxation</option>
+    </select>
+
+    <button type="submit">Generate My Trip</button>
+
+</form>
+
+
+    </section>
+
+</body>
+</html>
